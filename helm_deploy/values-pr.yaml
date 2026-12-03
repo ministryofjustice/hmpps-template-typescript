@@ -1,0 +1,16 @@
+---
+# Per-PR ephemeral environments. Deployed on top of values-dev.yaml, so only list what differs from dev.
+# $PR_NUMBER and $RELEASE_NAME are filled in by the deploy workflow.
+
+generic-service:
+  nameOverride: $RELEASE_NAME
+  replicaCount: 1
+
+  ingress:
+    host: pr-$PR_NUMBER.template-typescript-dev.hmpps.service.justice.gov.uk
+
+  env:
+    INGRESS_URL: 'https://pr-$PR_NUMBER.template-typescript-dev.hmpps.service.justice.gov.uk'
+
+generic-prometheus-alerts:
+  targetApplication: $RELEASE_NAME
