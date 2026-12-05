@@ -30,12 +30,12 @@
     "npm": "^12"
   },
   "dependencies": {
-    "@ministryofjustice/frontend": "^12.0.0",
-    "@ministryofjustice/hmpps-audit-client": "2.0.0",
-    "@ministryofjustice/hmpps-auth-clients": "3.0.0",
+    "@ministryofjustice/frontend": "^12.0.1",
+    "@ministryofjustice/hmpps-audit-client": "2.2.0",
+    "@ministryofjustice/hmpps-auth-clients": "3.1.0",
     "@ministryofjustice/hmpps-azure-telemetry": "1.3.0",
-    "@ministryofjustice/hmpps-monitoring": "^2.1.0",
-    "@ministryofjustice/hmpps-rest-client": "^2.2.0",
+    "@ministryofjustice/hmpps-monitoring": "^2.2.0",
+    "@ministryofjustice/hmpps-rest-client": "^2.3.0",
     "bunyan": "^1.8.15",
     "bunyan-format": "^0.2.1",
     "compression": "^1.8.2",
@@ -52,14 +52,14 @@
     "nunjucks": "^3.2.4",
     "passport": "^0.7.0",
     "passport-oauth2": "^1.8.0",
-    "redis": "6.3.1",
+    "redis": "6.4.0",
     "superagent": "^10.4.2"
   },
   "devDependencies": {
     "@jgoz/esbuild-plugin-typecheck": "^5.0.0",
     "@ministryofjustice/eslint-config-hmpps": "^1.0.4",
-    "@ministryofjustice/frontend-types": "2.0.3",
-    "@ministryofjustice/hmpps-precommit-hooks": "3.0.2",
+    "@ministryofjustice/frontend-types": "2.1.0",
+    "@ministryofjustice/hmpps-precommit-hooks": "3.1.0",
     "@playwright/test": "^1.65.1",
     "@tsconfig/node26": "^26.0.2",
     "@types/bunyan": "^1.8.11",
@@ -70,7 +70,7 @@
     "@types/http-errors": "^2.0.5",
     "@types/jest": "^30.0.0",
     "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/nunjucks": "^3.2.6",
     "@types/passport": "^1.0.17",
     "@types/passport-oauth2": "^1.8.0",
@@ -86,15 +86,15 @@
     "jest-html-reporter": "^4.4.3",
     "jest-junit": "^17.0.0",
     "jsonwebtoken": "^9.0.3",
-    "lint-staged": "^17.6.1",
-    "nock": "^15.0.6",
+    "lint-staged": "^17.6.3",
+    "nock": "^15.0.7",
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.15",
     "typescript": "^6.0.3"
   },
   "overrides": {
     "@opentelemetry/core": "2.12.1",
-    "brace-expansion": "5.0.13",
+    "brace-expansion": "5.1.0",
     "js-yaml": "3.15.2"
   },
   "allowScripts": {
