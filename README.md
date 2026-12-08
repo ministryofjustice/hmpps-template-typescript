@@ -90,6 +90,23 @@ The template app is, by default, configured not to use REDIS when running locall
 
 ## Developing against the template project
 
+## Auditing
+
+The template sends audit events to HMPPS Audit with
+
+Audit is off by default. Set `AUDIT_ENABLED` to `true` once your namespace has the audit queue set up.
+
+The examples to copy are in `server/routes/index.ts`.
+
+- Name actions `VERB_RESOURCE`, starting with `SERCH_`, `VIEW_`, `CREATE_`, `EDIT_`, `DELETE_`,
+- Audit page views with `logAuditEvent` and a `VIEW_` action. Don't use `logPageView`, which needs `PAGE_VIEW_` names.
+- Audit a search before it runs (`SEARCH_` with the search term), then each person in the results (`VIEW_`) before the
+  page renders
+- Spread `auditContext(req, res)` into every event. It fills in `who`, `correlationId` and `activityId`
+- Never use the session ID or session cookie as the `activityId`. It ends up in logs and could be used to take over the
+  session
+- Send the event before showing or changing data. If it fails, let the request fail.
+
 ### Running the app via docker-compose
 
 The easiest way to run the app is to use docker compose to create the service and all dependencies.
