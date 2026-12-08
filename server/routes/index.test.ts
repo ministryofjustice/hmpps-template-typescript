@@ -48,11 +48,11 @@ describe('GET /', () => {
         expect(res.text).toContain('The time is currently 2025-01-01T12:00:00.000')
         expect(auditService.logAuditEvent).toHaveBeenCalledWith({
           ...auditIds,
-          what: AuditAction.VIEW_PRISONER_SEARCH_RESULT,
+          what: AuditAction.VIEW_EXAMPLE_PAGE,
           subjectType: 'NOT_APPLICABLE',
         })
         expect(auditService.logPageView).not.toHaveBeenCalled()
-        expect(exampleService.getCurrentTime()).toHaveBeenCalled()
+        expect(exampleService.getCurrentTime).toHaveBeenCalled()
       })
   })
 

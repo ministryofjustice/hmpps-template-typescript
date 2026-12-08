@@ -16,16 +16,16 @@
         </tr>
       </thead>
       <tbody class="govuk-table__body">
-        {% if prisoners | length %}
+        {% for prisoner in prisoners %}
           <tr class="govuk-table__row">
-            <td class="govuk-table__cell">{{ prisoner.prisonerNumber }}</th>
-            <td class="govuk-table__cell">{{ prisoner.name }}</th>
+            <td class="govuk-table__cell">{{ prisoner.prisonerNumber }}</td>
+            <td class="govuk-table__cell">{{ prisoner.name }}</td>
           </tr>
         {% endfor %}
       </tbody>
     </table>
-    {% else %}
-      <p data-qa="no-results">No results found.</p>
-    {% endif %}
+  {% else %}
+    <p data-qa="no-results">No results found.</p>
+  {% endif %}
 
 {% endblock %}

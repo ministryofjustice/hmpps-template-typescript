@@ -17,7 +17,7 @@ export default function routes(services: Services): Router {
   router.get('/', async (req, res, _next) => {
     await auditService.logAuditEvent({
       ...auditContext(req, res),
-      what: AuditAction.VIEW_PRISONER_SEARCH_RESULT,
+      what: AuditAction.VIEW_EXAMPLE_PAGE,
       subjectType: 'NOT_APPLICABLE',
     })
 
@@ -29,8 +29,8 @@ export default function routes(services: Services): Router {
   router.post(
     '/perform-search',
     auditSearchRequest({ services, action: AuditAction.SEARCH_PRISONERS }),
-    async (_req, res, _next) => {
-      const searchTerm = _req.body?.searchTerm
+    async (req, res, _next) => {
+      const searchTerm = req.body?.searchTerm
       if (typeof searchTerm !== 'string') {
         return res.redirect('/')
       }
@@ -40,7 +40,7 @@ export default function routes(services: Services): Router {
       await Promise.all(
         prisoners.map(prisoner =>
           auditService.logAuditEvent({
-            ...auditContext(_req, res),
+            ...auditContext(req, res),
             what: AuditAction.VIEW_PRISONER_SEARCH_RESULT,
             subjectType: 'PRISONER_ID',
             subjectId: prisoner.prisonerNumber,
