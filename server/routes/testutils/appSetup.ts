@@ -58,6 +58,7 @@ function appSetup(services: Partial<Services>, production: boolean, userSupplier
   })
   app.use((req, _res, next) => {
     req.id = '4d0fd4da-ecc1-454d-8308-cdee6b8b91f7'
+    req.session.activityId = 'b70fd4da-ecc1-454d-8308-cdee6b8b91f7'
     next()
   })
   app.use(express.json())
