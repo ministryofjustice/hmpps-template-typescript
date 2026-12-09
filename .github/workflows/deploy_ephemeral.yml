@@ -1,0 +1,26 @@
+name: Deploy ephemeral PR environment
+
+on:
+  pull_request:
+    types: [labeled, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  deploy_ephemeral:
+    name: Deploy ephemeral environment
+    if: contains(github.event.pull_request.labels.*.name, 'ephemeral')
+    permissions:
+      contents: read
+      id-token: write # ECR push via OIDC
+      packages: write # unused on ECR, but GitHub validates the skipped ghcr build path too
+      pull-requests: write # environment details comment
+    uses: ministryofjustice/hmpps-github-actions/.github/workflows/deploy_ephemeral.yml@ephemeral-deployment # WORKFLOW_VERSION
+    secrets: inherit
+    with:
+      docker_registry: 'ecr'
