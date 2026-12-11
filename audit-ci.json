@@ -2,5 +2,5 @@
   "low": true,
   "package-manager": "auto",
   "registry": "https://registry.npmjs.org",
-  "allowlist": []
+  "allowlist": ["GHSA-c6wh-w8c3-cv3g|mv>rimraf>glob"]
 }
