@@ -1,5 +1,19 @@
 # Change log
 
+**December 8th 2026** - Audit examples updated to follow the audit standard, using hmpps-audit-client 2.2.0
+
+The audit examples now show the patterns services should copy when integrating with HMPPS Audit:
+
+- every event sends an `activityId`, a random UUID kept on the session by `setUpAuditActivityId`
+- the page view example sends `VIEW_EXAMPLE_PAGE` with `logAuditEvent`, replacing `logPageView` and its `PAGE_VIEW_`
+  names
+- the search example now runs a search and audits each result returned, as well as the search itself
+- `who`, `correlationId` and `activityId` come from one helper, `auditContext`, so they are set the same way everywhere
+
+The `Page` enum has been replaced by `AuditAction`. The README has a new Auditing section.
+
+See PR [#861](https://github.com/ministryofjustice/hmpps-template-typescript/pull/861)
+
 **November 4th 2026** - Rename the asset map to stop it overriding the GOV.UK web app manifest
 
 The esbuild asset map was written to `dist/assets/manifest.json`, which is served at `/assets/manifest.json` ahead of
