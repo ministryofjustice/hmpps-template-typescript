@@ -1,52 +1,54 @@
+@use 'govuk-frontend/dist/govuk';
+
 .hmpps-header {
-  @include govuk-responsive-padding(3, 'top');
-  @include govuk-responsive-padding(3, 'bottom');
-  background-color: govuk-colour('black');
+  @include govuk.govuk-responsive-padding(3, 'top');
+  @include govuk.govuk-responsive-padding(3, 'bottom');
+  background-color: govuk.govuk-colour('black');
 
   &__container {
-    @include govuk-width-container;
+    @include govuk.govuk-width-container;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
   &__logo {
-    @include govuk-responsive-margin(2, 'right');
+    @include govuk.govuk-responsive-margin(2, 'right');
     position: relative;
     top: -2px;
-    fill: govuk-colour('white');
+    fill: govuk.govuk-colour('white');
   }
 
   &__title {
-    @include govuk-responsive-padding(3, 'right');
+    @include govuk.govuk-responsive-padding(3, 'right');
     display: flex;
     align-items: center;
 
     &__organisation-name {
-      @include govuk-responsive-margin(2, 'right');
-      @include govuk-font($size: 24, $weight: 'bold');
+      @include govuk.govuk-responsive-margin(2, 'right');
+      @include govuk.govuk-font($size: 24, $weight: 'bold');
       display: flex;
       align-items: center;
     }
 
     &__service-name {
       display: none;
-      @include govuk-font(24);
+      @include govuk.govuk-font(24);
 
-      @include govuk-media-query($from: desktop) {
+      @include govuk.govuk-media-query($from: desktop) {
         display: inline-block;
       }
     }
   }
 
   &__link {
-    @include govuk-link-common;
-    @include govuk-link-style-default;
+    @include govuk.govuk-link-common;
+    @include govuk.govuk-link-style-default;
 
     &:link,
     &:visited,
     &:active {
-      color: govuk-colour('white');
+      color: govuk.govuk-colour('white');
       text-decoration: none;
     }
 
@@ -55,18 +57,18 @@
     }
 
     &:focus {
-      color: govuk-colour('black');
+      color: govuk.govuk-colour('black');
 
       svg {
-        fill: govuk-colour('black');
+        fill: govuk.govuk-colour('black');
       }
     }
 
     &__sub-text {
-      @include govuk-font(16);
+      @include govuk.govuk-font(16);
       display: none;
 
-      @include govuk-media-query($from: tablet) {
+      @include govuk.govuk-media-query($from: tablet) {
         display: block;
       }
     }
@@ -80,21 +82,21 @@
     margin: 0;
     padding: 0;
 
-    @include govuk-media-query($from: tablet) {
+    @include govuk.govuk-media-query($from: tablet) {
       flex-direction: row;
       align-items: center;
     }
 
     &__item {
-      @include govuk-font(19);
-      margin-bottom: govuk-spacing(1);
+      @include govuk.govuk-font(19);
+      margin-bottom: govuk.govuk-spacing(1);
       text-align: right;
 
-      @include govuk-media-query($from: tablet) {
-        @include govuk-responsive-margin(4, 'right');
-        @include govuk-responsive-padding(4, 'right');
+      @include govuk.govuk-media-query($from: tablet) {
+        @include govuk.govuk-responsive-margin(4, 'right');
+        @include govuk.govuk-responsive-padding(4, 'right');
         margin-bottom: 0;
-        border-right: 1px solid govuk-colour('white');
+        border-right: 1px solid govuk.govuk-colour('white');
       }
 
       a {
@@ -115,24 +117,24 @@
 }
 
 .location-bar {
-  @include govuk-width-container;
-  @include govuk-responsive-margin(3, 'bottom');
-  @include govuk-responsive-padding(3, 'top');
-  @include govuk-responsive-padding(3, 'bottom');
+  @include govuk.govuk-width-container;
+  @include govuk.govuk-responsive-margin(3, 'bottom');
+  @include govuk.govuk-responsive-padding(3, 'top');
+  @include govuk.govuk-responsive-padding(3, 'bottom');
   width: 100%;
   display: flex;
   flex-wrap: wrap;
-  border-bottom: 1px solid $govuk-border-colour;
+  border-bottom: 1px solid govuk.govuk-functional-colour(border);
 
   &__location {
-    @include govuk-font($size: 19, $weight: 'bold');
-    @include govuk-responsive-margin(3, 'right');
+    @include govuk.govuk-font($size: 19, $weight: 'bold');
+    @include govuk.govuk-responsive-margin(3, 'right');
   }
 
   &__link {
-    @include govuk-link-common;
-    @include govuk-link-style-default;
-    @include govuk-font($size: 19, $weight: 'normal');
+    @include govuk.govuk-link-common;
+    @include govuk.govuk-link-style-default;
+    @include govuk.govuk-font($size: 19, $weight: 'normal');
   }
 
   @media print {
@@ -141,6 +143,6 @@
 }
 
 .govuk-phase-banner {
-  @include govuk-width-container;
+  @include govuk.govuk-width-container;
   border: none;
 }
