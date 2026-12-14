@@ -76,7 +76,7 @@
     "@types/passport-oauth2": "^1.8.0",
     "@types/superagent": "^8.1.11",
     "@types/supertest": "^7.2.1",
-    "audit-ci": "^7.1.0",
+    "audit-ci": "^7.1.1",
     "del": "9.0.1",
     "esbuild": "^0.28.2",
     "esbuild-plugin-copy": "^2.1.1",
@@ -86,7 +86,7 @@
     "jest-html-reporter": "^4.4.3",
     "jest-junit": "^17.0.0",
     "jsonwebtoken": "^9.0.3",
-    "lint-staged": "^17.6.3",
+    "lint-staged": "^17.7.0",
     "nock": "^15.0.7",
     "sass": "1.108.2",
     "supertest": "^7.3.2",
@@ -95,9 +95,9 @@
   },
   "overrides": {
     "@opentelemetry/core": "3.1.2",
-    "brace-expansion": "5.1.2",
+    "brace-expansion": "5.1.4",
     "glob@10 || 13": "^14.0.7",
-    "js-yaml": "3.15.2",
+    "js-yaml": "3.15.3",
     "minimatch@10 || 11": "^11.0.10"
   },
   "allowScripts": {
