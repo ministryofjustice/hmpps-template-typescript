@@ -45,7 +45,7 @@
     "express": "^5.3.0",
     "express-session": "^1.19.0",
     "govuk-frontend": "^6.6.0",
-    "helmet": "^8.3.0",
+    "helmet": "^8.3.1",
     "http-errors": "^2.0.1",
     "jwt-decode": "^4.0.0",
     "nocache": "^4.0.0",
@@ -88,7 +88,7 @@
     "jsonwebtoken": "^9.0.3",
     "lint-staged": "^17.7.0",
     "nock": "^15.0.7",
-    "sass": "1.108.2",
+    "sass": "1.109.0",
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.15",
     "typescript": "^6.0.3"
