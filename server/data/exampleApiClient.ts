@@ -3,6 +3,11 @@ import type { AuthenticationClient } from '@ministryofjustice/hmpps-auth-clients
 import config from '../config'
 import logger from '../../logger'
 
+export interface PrisonerSearchResult {
+  prisonerNumber: string
+  name: string
+}
+
 export default class ExampleApiClient extends RestClient {
   constructor(authenticationClient: AuthenticationClient) {
     super('Example API', config.apis.exampleApi, logger, authenticationClient)
@@ -17,6 +22,14 @@ export default class ExampleApiClient extends RestClient {
    */
   getCurrentTime() {
     return this.get<string>({ path: '/example/time' }, asSystem())
+  }
+
+  /**
+   * Example: Searching on behalf of a user
+   * The system token is tied to the username so the API being called can record who the search was for.
+   */
+  searchPrisoners(searchTerm: string, username: string) {
+    return this.get<PrisonerSearchResult[]>({ path: '/example/prisoners', query: { searchTerm } }, asSystem(username))
   }
 
   /**

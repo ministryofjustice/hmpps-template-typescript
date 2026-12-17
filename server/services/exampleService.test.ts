@@ -22,4 +22,15 @@ describe('ExampleService', () => {
     expect(exampleApiClient.getCurrentTime).toHaveBeenCalledTimes(1)
     expect(result).toEqual(expectedTime)
   })
+
+  it('should call searchPrisoners on the api client and return its result', async () => {
+    const expectedResults = [{ prisonerNumber: 'A1234BC', name: 'First Last' }]
+
+    exampleApiClient.searchPrisoners.mockResolvedValue(expectedResults)
+
+    const result = await exampleService.searchPrisoners('last', 'user1')
+
+    expect(exampleApiClient.searchPrisoners).toHaveBeenCalledWith('last', 'user1')
+    expect(result).toEqual(expectedResults)
+  })
 })

@@ -6,4 +6,8 @@ export default class ExampleService {
   getCurrentTime() {
     return this.exampleApiClient.getCurrentTime()
   }
+
+  searchPrisoners(searchTerm: string, username: string) {
+    return this.exampleApiClient.searchPrisoners(searchTerm, username)
+  }
 }

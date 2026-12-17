@@ -37,4 +37,20 @@ describe('ExampleApiClient', () => {
       expect(mockAuthenticationClient.getToken).toHaveBeenCalledTimes(1)
     })
   })
+
+  describe('searchPrisoners', () => {
+    it('should make a GET request to /example/prisonsers using a system token for the user', async () => {
+      const results = [{ prisonerNumber: 'A1234BC', name: 'First Last' }]
+      nock(config.apis.exampleApi.url)
+        .get('/example/prisoners')
+        .query({ searchTerm: 'last' })
+        .matchHeader('authorization', 'Bearer test-system-token')
+        .reply(200, results)
+
+      const response = await exampleApiClient.searchPrisoners('last', 'user1')
+
+      expect(response).toEqual(results)
+      expect(mockAuthenticationClient.getToken).toHaveBeenCalledWith('user1')
+    })
+  })
 })

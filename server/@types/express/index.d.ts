@@ -1,9 +1,13 @@
 import { HmppsUser } from '../../interfaces/hmppsUser'
 
 export declare module 'express-session' {
-  // Declare that the session will potentially contain these additional fields
+  /**
+   * Declare that the session will potentially contain these additional fields
+   * activityId links the audit events raised during one signed-in session, see setUpActivityId
+   */
   interface SessionData {
     returnTo: string
+    activityId: string
   }
 }
 
