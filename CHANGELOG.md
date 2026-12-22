@@ -5,6 +5,8 @@
 Added `typescript-language-server` as a dev dependency and a `.github/lsp.json` configuration so that LSP-aware tools
 (such as GitHub Copilot CLI) can provide code intelligence for TypeScript out of the box.
 
+See PR [#891](https://github.com/ministryofjustice/hmpps-template-typescript/pull/891)
+
 **November 4th 2026** - Rename the asset map to stop it overriding the GOV.UK web app manifest
 
 The esbuild asset map was written to `dist/assets/manifest.json`, which is served at `/assets/manifest.json` ahead of
