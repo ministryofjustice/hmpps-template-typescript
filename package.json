@@ -91,7 +91,8 @@
     "sass": "1.109.0",
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.15",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "typescript-language-server": "6.1.0"
   },
   "overrides": {
     "@opentelemetry/core": "3.1.2",
