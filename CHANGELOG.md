@@ -1,6 +1,6 @@
 # Change log
 
-**December 8th 2026** - Audit examples updated to follow the audit standard, using hmpps-audit-client 2.2.0
+**December 24th 2026** - Audit examples updated to follow the audit standard, using hmpps-audit-client 2.2.0
 
 The audit examples now show the patterns services should copy when integrating with HMPPS Audit:
 
@@ -14,6 +14,13 @@ The audit examples now show the patterns services should copy when integrating w
 The `Page` enum has been replaced by `AuditAction`. The README has a new Auditing section.
 
 See PR [#880](https://github.com/ministryofjustice/hmpps-template-typescript/pull/880)
+
+**December 22nd 2026** - Add TypeScript language server for editor and AI tooling
+
+Added `typescript-language-server` as a dev dependency and a `.github/lsp.json` configuration so that LSP-aware tools
+(such as GitHub Copilot CLI) can provide code intelligence for TypeScript out of the box.
+
+See PR [#891](https://github.com/ministryofjustice/hmpps-template-typescript/pull/891)
 
 **November 4th 2026** - Rename the asset map to stop it overriding the GOV.UK web app manifest
 
