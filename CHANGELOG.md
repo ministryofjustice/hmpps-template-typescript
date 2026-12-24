@@ -1,5 +1,20 @@
 # Change log
 
+**December 24th 2026** - Audit examples updated to follow the audit standard, using hmpps-audit-client 2.2.0
+
+The audit examples now show the patterns services should copy when integrating with HMPPS Audit:
+
+- every event sends an `activityId`, a random UUID kept on the session by `setUpAuditActivityId`
+- the page view example sends `VIEW_EXAMPLE_PAGE` with `logAuditEvent`, replacing `logPageView` and its `PAGE_VIEW_`
+  names
+- the search example sends `SEARHC_PRISONERS` with the search term, and the README shows how to audit the results in
+  one event, with the prisoner numbers in `details`.
+- `who`, `correlationId` and `activityId` come from one helper, `auditContext`, so they are set the same way everywhere
+
+The `Page` enum has been replaced by `AuditAction`. The README has a new Auditing section.
+
+See PR [#880](https://github.com/ministryofjustice/hmpps-template-typescript/pull/880)
+
 **December 22nd 2026** - Add TypeScript language server for editor and AI tooling
 
 Added `typescript-language-server` as a dev dependency and a `.github/lsp.json` configuration so that LSP-aware tools
