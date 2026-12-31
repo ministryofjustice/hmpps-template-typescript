@@ -1,5 +1,20 @@
 # Change log
 
+**December 30th 2026** - Add Snyk policy file and remove stale audit-ci allowlist
+
+Added a `.snyk` policy file to temporarily ignore two vulnerabilities:
+
+- `SNYK-JS-SUPERAGENT-23787350` (expires January 31st 2027) – no fixed version is available yet. Only the
+  `Proxy-Authorization` header leaks cross-origin, and we don't use it. superagent is only used through
+  `hmpps-rest-client` to call trusted internal APIs, and through `supertest` in tests.
+- `SNYK-JS-FORMIDABLE-23787326` (expires January 15th 2027) – fixed in formidable 3.5.6, but the Snyk database
+  hasn't been updated yet.
+
+Removed the `GHSA-c6wh-w8c3-cv3g` allowlist entry from `audit-ci.json` because it's no longer needed. Also updated
+non-major npm dependencies.
+
+See PR [#895](https://github.com/ministryofjustice/hmpps-template-typescript/pull/895)
+
 **December 22nd 2026** - Add TypeScript language server for editor and AI tooling
 
 Added `typescript-language-server` as a dev dependency and a `.github/lsp.json` configuration so that LSP-aware tools
