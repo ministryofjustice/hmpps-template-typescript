@@ -1,0 +1,20 @@
+# Snyk (https://snyk.io) policy file, patches or ignores known vulnerabilities.
+version: v1.25.1
+# ignores vulnerabilities until expiry date; change duration by modifying expiry date
+ignore:
+  SNYK-JS-SUPERAGENT-23787350:
+    - '*':
+        reason: >-
+          No fixed version (forwardemail/superagent#1869). Only
+          Proxy-Authorization leaks cross-origin; not used. Used via
+          hmpps-rest-client for trusted internal APIs and supertest in tests.
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-30T17:12:49.502Z
+  SNYK-JS-FORMIDABLE-23787326:
+    - '*':
+        reason: >-
+          Fixed in formidable 3.5.6 (node-formidable/formidable@acb6c785, closes
+          node-formidable/formidable#1127); Snyk DB not yet updated.
+        expires: 2027-01-15T00:00:00.000Z
+        created: 2026-12-30T17:29:38.649Z
+patch: {}
